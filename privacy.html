@@ -65,20 +65,21 @@
 
   <h2>3. Plant photos and location</h2>
   <ul>
-    <li>Photos you take or choose are sent to our server to identify the plant. If you save the plant, the photo and a processed card image are stored with your account. Before upload, photos are re-encoded, which removes camera details and GPS tags from the file.</li>
+    <li>Photos you take or choose are sent to our server to identify the plant. If you save the plant, the photo and a processed card image are stored with your account. Before upload, photos are re-encoded, which removes camera details and GPS tags from the file. Before your first identification, the app tells you that the photo goes to Pl@ntNet and waits until you tap Continue.</li>
     <li>Before a photo is sent for identification, the app tries to blur any faces it finds. This is automatic and can miss a face, so please avoid photographing people. The photo saved in your Herbarium is not blurred.</li>
     <li>If you allow location access, Leaf ID saves where you found each plant (location rounded to about 100 m and the nearby place name) with that plant. Location is used only while the app is open. You can turn it off in iOS Settings; identification still works without it.</li>
-    <li>If you allow location access, the plant card can show the temperature where you are and in the plant’s native home. For this, the app sends your location rounded to about 10 km to our server. Our server asks Open-Meteo for the temperature at that rounded point and never sends your account details. We keep the rounded point and its temperature for up to a day, without your account, so other people nearby get it faster. Without location access, the card shows only the native home’s temperature.</li>
+    <li>If you allow location access, the plant card can show the temperature where you are and in the plant’s native home. For this, the app sends your location rounded to about 10 km to our server. Our server asks Open-Meteo for the temperature at that rounded point and never sends your account details. We keep the rounded point and its temperature for up to a day, without your account, so other people nearby get it faster. Without location access, the card shows no temperatures.</li>
+    <li>To show place names and maps, the app uses Apple’s map services: your device sends the coordinates of a photo or of where you are to Apple to find the nearby place name, and loads map images from Apple Maps. No account details are sent. Apple handles this under its own privacy policy.</li>
   </ul>
 
   <h2>4. Your Herbarium and account activity</h2>
   <p>The plants you save (names, card text, dates, places) are stored with your account so they sync across devices. We also keep your daily identification count (to apply the free daily limit) and the version and date of the Terms of Use you accepted.</p>
 
   <h2>5. Usage analytics (only with your permission)</h2>
-  <p>After you sign in, Leaf ID asks whether you want to share usage data. If you tap Allow, the app sends events such as “a scan was made” or “a card was flipped”, linked to your account’s random ID, never to your email, name or photos. If you don’t allow it, or until you answer, nothing is collected. You can change your choice at any time in Druid → Privacy → Share usage data. Turning it off removes the analytics ID from your phone.</p>
+  <p>After you sign in, Leaf ID asks whether you want to share usage data. If you tap Allow, the app sends events such as “a scan was made” or “a card was flipped”, with basic device information (iPhone model, iOS version, language, time zone and screen size). They are linked to your account’s random ID, never to your email, name, photos or the plants you save. We don’t store your IP address with this data. If you don’t allow it, or until you answer, nothing is collected. You can change your choice at any time in Druid → Privacy → Share usage data. Turning it off removes the analytics ID from your phone.</p>
 
   <h2>6. Crash reports</h2>
-  <p>If the app crashes or hits an error, it sends a technical report (what failed, app version, device model and iOS version) so we can fix it. Reports are not linked to your account and don’t include your IP address.</p>
+  <p>If the app crashes or hits an error, it sends a technical report (what failed, app version, device model and iOS version) so we can fix it. Reports are not linked to your account and don’t include your IP address. Sentry estimates an approximate country and city from the connection; it doesn’t keep your IP address.</p>
 
   <h2>7. Why we use your data (legal basis)</h2>
   <div class="table-scroll">
@@ -98,18 +99,19 @@
     <tr><th>Provider</th><th>Purpose</th><th>What it receives</th><th>Where</th></tr>
     <tr><td>Supabase</td><td>Accounts, database, photo storage</td><td>Account details, Herbarium, photos, locations</td><td>Ireland (EU)</td></tr>
     <tr><td>Pl@ntNet</td><td>Plant identification (the only service that receives your photo for identification)</td><td>The photo being identified, sent from our server without your account details or location. If the app detects a face, it blurs it first. Pl@ntNet has not told us how long it keeps these photos, and it does not offer a data processing agreement yet.</td><td>France (EU)</td></tr>
-    <tr><td>Groq</td><td>Plant card text</td><td>The plant’s scientific name only, never photos or personal data</td><td>United States</td></tr>
+    <tr><td>Groq</td><td>Plant card text</td><td>Plant facts (names, family, native regions) and a Wikipedia summary, never photos or personal data</td><td>United States</td></tr>
     <tr><td>Wikipedia</td><td>Plant summaries used to write the card text</td><td>Plant names only, sent from our server</td><td>Worldwide</td></tr>
     <tr><td>Open-Meteo</td><td>Temperatures on the plant card</td><td>Locations rounded to about 10 km, sent from our server, without your account details</td><td>Switzerland / EU</td></tr>
     <tr><td>GBIF, Kew, Wikidata, IPNI</td><td>Plant facts on the card (classification, native range, names, conservation status)</td><td>Plant names only, sent from our server</td><td>Worldwide</td></tr>
     <tr><td>Wikimedia Commons</td><td>Botanical plates on the card</td><td>Your device loads these images directly, so Wikimedia sees your IP address, as with any website image. No account details.</td><td>Worldwide</td></tr>
-    <tr><td>PostHog</td><td>Usage analytics, only if you allow it</td><td>Usage events and your account’s random ID</td><td>EU</td></tr>
+    <tr><td>PostHog</td><td>Usage analytics, only if you allow it</td><td>Usage events, basic device information and your account’s random ID</td><td>EU</td></tr>
     <tr><td>Sentry</td><td>Crash reports</td><td>Technical crash details, not linked to you</td><td>Germany (EU)</td></tr>
     <tr><td>Apple (App Store)</td><td>Telling you when a new version is out</td><td>Once a day the app asks the App Store for Leaf ID’s latest version. It sends only Leaf ID’s app ID. Like any website, Apple sees your device’s IP address. No account details.</td><td>Worldwide</td></tr>
+    <tr><td>Apple (Maps)</td><td>Place names and maps</td><td>Coordinates looked up from your device, without account details</td><td>Worldwide</td></tr>
     <tr><td>Apple, Google</td><td>Sign-in</td><td>Handled under their own privacy policies</td><td>—</td></tr>
   </table>
   </div>
-  <p>Your account, photos and locations stay in the EU. Groq, Wikipedia, GBIF, Kew, Wikidata and IPNI receive only plant names. Open-Meteo receives only locations rounded to about 10 km, never linked to your account. When the card shows plant images, your device loads them from Wikimedia Commons, which sees your IP address. Plant card text is written once per species with AI and shared by all users; it contains no personal information.</p>
+  <p>Your account, photos and locations are stored in the EU (Ireland), and our server functions run there. Some services outside that storage receive data, as listed above: Pl@ntNet (France) receives the photo being identified; Apple receives coordinates from your device for place names and maps; Groq, Wikipedia, GBIF, Kew, Wikidata and IPNI receive only plant information; Open-Meteo receives only locations rounded to about 10 km, never linked to your account. When the card shows plant images, your device loads them from Wikimedia Commons, which sees your IP address. Plant card text is written once per species with AI and shared by all users; it contains no personal information.</p>
 
   <h2>9. Photo visibility</h2>
   <p>Saved photos are stored privately. They load only in the app, for the signed-in account that saved them, and they have no public address. Like any online service, the people who run Leaf ID can technically reach stored data, and do so only to run and protect the service. When you share a plant, you choose what to send.</p>
